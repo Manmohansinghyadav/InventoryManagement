@@ -11,13 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const sortSelect = document.getElementById("sortSelect");
 
   // Open modal
-  addBtn.addEventListener("click", () => modal.style.display = "block");
+  addBtn.addEventListener("click", () => {
+    modal.style.display = "block";
+  });
 
   // Close modal
   closeBtn.addEventListener("click", () => modal.style.display = "none");
-  window.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+  window.addEventListener("click", e => {
+    if (e.target === modal) modal.style.display = "none";
+  });
 
-  // Handle modal submit
+  // Handle modal form submit
   modalForm.addEventListener("submit", e => {
     e.preventDefault();
     addItemFromModal();
@@ -88,7 +92,7 @@ function renderItems(sortBy = "name", search = "") {
   if (items.length === 0) {
     tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:red;">No items found</td></tr>`;
     renderCategorySummary([]);
-    updateSummary([]);
+    updateSummary({ totalSkus: 0, totalQty: 0, totalValue: 0, lowCount: 0 });
     return;
   }
 
@@ -110,7 +114,7 @@ function renderItems(sortBy = "name", search = "") {
       <td>₹${item.price.toFixed(2)}</td>
       <td>₹${total.toFixed(2)}</td>
       <td>${item.date}</td>
-      <td><button onclick="deleteItem(${i})">Delete</button></td>
+      <td><button class="delete-btn" onclick="deleteItem(${i})">Delete</button></td>
     `;
     tbody.appendChild(tr);
   });

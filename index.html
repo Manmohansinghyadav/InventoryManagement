@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="images/inventory-logo.jpg"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="left">
+        <img src="images/inventory-logo.jpg" alt="INVENRAK Logo" class="logo-img" />
+      <div class="branding-text">
+            <h1>INVENRAK</h1>
+            <p>Smart Inventory Solutions</p>
+        </div>
+    </div>
+    <div class="right">
+      <button id="toggleTheme" title="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Summary Cards -->
+    <div class="cards">
+      <div class="card"><h3>Total SKUs</h3><p id="totalSkus">0</p></div>
+      <div class="card"><h3>Total Quantity</h3><p id="totalQty">0</p></div>
+      <div class="card"><h3>Inventory Value</h3><p id="totalValue">₹0</p></div>
+      <div class="card low"><h3>Low Stock</h3><p id="lowStock">0</p></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input type="file" id="importCsv" accept=".csv" />
+      <button id="exportCsv">Export CSV</button>
+      <button id="addItemBtn" class="primary">+ Add Item</button>
+      <!-- Floating Add Item Modal -->
+        <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Item</h2>
+            <form id="modalAddForm">
+            <input type="text" id="modalName" placeholder="Item Name" required /><br>
+            <input type="text" id="modalCategory" placeholder="Category" required /><br>
+            <input type="number" id="modalQuantity" placeholder="Quantity" required /><br>
+            <input type="number" id="modalPrice" placeholder="Price" required /><br>
+            <button type="submit" class="primary">Add Item</button>
+            </form>
+        </div>
+        </div>
+      <input type="text" id="searchBox" placeholder="Search items..." />
+
+      <select id="sortSelect">
+        <option value="name">Sort by Name</option>
+        <option value="category">Sort by Category</option>
+        <option value="quantity">Sort by Quantity</option>
+        <option value="price">Sort by Price</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <section class="table-section">
+      <table id="inventoryTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total Value</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Category Summary -->
+    <aside class="summary">
+      <h3>Category Summary</h3>
+      <ul id="categorySummary"></ul>
+    </aside>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
